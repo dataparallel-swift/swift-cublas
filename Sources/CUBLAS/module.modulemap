@@ -1,0 +1,5 @@
+module CUBLAS [system] {
+  header "cublas.h"
+  export *
+}
+

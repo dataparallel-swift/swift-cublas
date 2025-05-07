@@ -1,0 +1,11 @@
+include:
+  - component: gitlab.com/PassiveLogic/ci/commitlint@4
+  - component: gitlab.com/PassiveLogic/ci/swiftlint@4
+  - component: gitlab.com/PassiveLogic/ci/swiftformat@4
+  - component: gitlab.com/PassiveLogic/ci/swift-import-analyzer@4
+  - component: gitlab.com/PassiveLogic/ci/swift-api-check@4
+  - component: gitlab.com/PassiveLogic/ci/swift-test@4
+    inputs:
+      runner-tags:
+        - benchmarks.ubuntu.orin4
+
