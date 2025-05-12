@@ -10,7 +10,7 @@ func idx2c(_ i: Int, _ j: Int, _ ld: Int) -> Int {
     (j * ld) + i
 }
 
-func cuda_safe_call(file: StaticString = #file, line: UInt = #line, _ function: () -> CUresult) -> Void {
+func cuda_safe_call(file: StaticString = #file, line: UInt = #line, _ function: () -> CUresult) {
     let result = function()
     guard CUDA_SUCCESS == result else {
         var name: UnsafePointer<CChar>?
@@ -18,6 +18,8 @@ func cuda_safe_call(file: StaticString = #file, line: UInt = #line, _ function: 
         cuGetErrorName(result, &name)
         cuGetErrorString(result, &desc)
         fatalError(
+            // This is a static C string, it is guaranteed to be non-null
+            // swiftlint:disable:next force_unwrapping
             "CUDA call failed with error \(String(cString: name!)) (\(result.rawValue)): \(String(cString: desc!))",
             file: file,
             line: line
@@ -25,7 +27,7 @@ func cuda_safe_call(file: StaticString = #file, line: UInt = #line, _ function: 
     }
 }
 
-func cublas_safe_call(file: StaticString = #file, line: UInt = #line, _ function: () -> cublasStatus_t) -> Void {
+func cublas_safe_call(file: StaticString = #file, line: UInt = #line, _ function: () -> cublasStatus_t) {
     let result = function()
     guard CUBLAS_STATUS_SUCCESS == result else {
         let name: UnsafePointer<CChar> = cublasGetStatusName(result)
@@ -106,6 +108,8 @@ func modify(
         ) }
     }
 
+    // We have already failed if these pointers are non-null
+    // swiftlint:disable:next force_unwrapping
     modify(hdl!, unsafeBitCast(devPtrA, to: UnsafeMutablePointer<Float>?.self)!, M, N, 1, 2, 16.0, 12.0)
 
     a.withUnsafeMutableBytes { hostPtrA in
