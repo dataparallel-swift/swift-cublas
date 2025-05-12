@@ -10,7 +10,7 @@ let package = Package(
     name: "swift-cublas",
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library( name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
+        .library(name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-testing.git", revision: "6.0.3"),
@@ -28,7 +28,7 @@ let package = Package(
             dependencies: [
                 "CUBLAS",
                 .product(name: "CUDA", package: "swift-cuda"),
-                .product(name: "Testing", package: "swift-testing")
+                .product(name: "Testing", package: "swift-testing"),
             ]
         ),
     ]
