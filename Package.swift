@@ -24,7 +24,7 @@ let package = Package(
             pkgConfig: "cublas-12.2"
         ),
         .testTarget(
-            name: "cublas-tests",
+            name: "swift-cublas-tests",
             dependencies: [
                 "CUBLAS",
                 .product(name: "CUDA", package: "swift-cuda"),
