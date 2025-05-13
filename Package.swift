@@ -13,6 +13,7 @@ let package = Package(
         .library(name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/swiftlang/swift-testing.git", revision: "6.0.3"),
         .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", branch: "main"),
     ],
     targets: [
@@ -27,6 +28,7 @@ let package = Package(
             dependencies: [
                 "CUBLAS",
                 .product(name: "CUDA", package: "swift-cuda"),
+                .product(name: "Testing", package: "swift-testing"),
             ]
         ),
     ]
