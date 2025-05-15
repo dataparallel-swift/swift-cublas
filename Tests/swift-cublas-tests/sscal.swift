@@ -17,6 +17,8 @@ func cuda_safe_call(file: StaticString = #file, line: UInt = #line, _ function: 
         var desc: UnsafePointer<CChar>?
         cuGetErrorName(result, &name)
         cuGetErrorString(result, &desc)
+        // The only reasonable thing to do at this point is to crash the program
+        // swiftlint:disable:next no_fatalerror
         fatalError(
             // This is a static C string, it is guaranteed to be non-null
             // swiftlint:disable:next force_unwrapping
@@ -32,6 +34,7 @@ func cublas_safe_call(file: StaticString = #file, line: UInt = #line, _ function
     guard CUBLAS_STATUS_SUCCESS == result else {
         let name: UnsafePointer<CChar> = cublasGetStatusName(result)
         let desc: UnsafePointer<CChar> = cublasGetStatusString(result)
+        // swiftlint:disable:next no_fatalerror
         fatalError(
             "CUBLAS call failed with error \(String(cString: name)) (\(result.rawValue)): \(String(cString: desc))",
             file: file,
@@ -56,6 +59,7 @@ func modify(
     cublas_safe_call { cublasSscal_v2(handle, Int32(ldm - p), &beta_, m + idx2c(p, q, ldm), 1) }
 }
 
+// swiftlint:disable:next function_body_length
 @Test func example2() {
     let M = 6
     let N = 5
@@ -124,10 +128,23 @@ func modify(
         ) }
     }
 
-    for j in 0 ..< N {
-        for i in 0 ..< M {
-            print(String(format: "%7.0f", a[idx2c(i, j, M)]))
-        }
-        print("")
-    }
+    // for j in 0 ..< N {
+    //     for i in 0 ..< M {
+    //         print(String(format: "%7.0f", a[idx2c(i, j, M)]), terminator: "")
+    //     }
+    //     print("")
+    // }
+
+    // swiftformat:disable wrap consecutiveSpaces
+    // swiftlint:disable comma
+    let expected: Array<Float> = [
+        1,    6,  11,  16,  21,  26,
+        2,    7,  12,  17,  22,  27,
+        3, 1536, 156, 216, 276, 336,
+        4,  144,  14,  19,  24,  29,
+        5,  160,  15,  20,  25,  30,
+    ]
+    // swiftlint:enable comma
+    // swiftformat:enable all
+    #expect(a == expected)
 }
