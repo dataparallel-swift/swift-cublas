@@ -14,7 +14,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-testing.git", revision: "6.0.3"),
-        .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", branch: "main"),
+        .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", revision: "0.1"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
