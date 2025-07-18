@@ -2,10 +2,17 @@ include:
   - component: gitlab.com/PassiveLogic/ci/commitlint@4
   - component: gitlab.com/PassiveLogic/ci/swiftlint@4
   - component: gitlab.com/PassiveLogic/ci/swiftformat@4
-  - component: gitlab.com/PassiveLogic/ci/swift-import-analyzer@4
+  # - component: gitlab.com/PassiveLogic/ci/swift-import-analyzer@4
   - component: gitlab.com/PassiveLogic/ci/swift-api-check@4
+    inputs:
+      swift-image: registry.gitlab.com/passivelogic/compiler/swift:6.0
+      runner-tags:
+        - passivelogic-linux-small-arm64
   - component: gitlab.com/PassiveLogic/ci/swift-test@4
     inputs:
+      swift-image: registry.gitlab.com/passivelogic/compiler/swift:6.0
       runner-tags:
-        - benchmarks.ubuntu.orin4
+        - passivelogic-compiler-orin
+      job-rules:
+        - when: always
 

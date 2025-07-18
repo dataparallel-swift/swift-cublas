@@ -1,0 +1,4 @@
+# We are conforming to the standard BLAS API, don't complain about that
+disabled_rules:
+    - identifier_name
+    - function_parameter_count

@@ -10,11 +10,11 @@ let package = Package(
     name: "swift-cublas",
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library( name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
+        .library(name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-testing.git", revision: "6.0.3"),
-        .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", branch: "main"),
+        .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", revision: "0.1"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -24,11 +24,11 @@ let package = Package(
             pkgConfig: "cublas-12.2"
         ),
         .testTarget(
-            name: "cublas-tests",
+            name: "swift-cublas-tests",
             dependencies: [
                 "CUBLAS",
                 .product(name: "CUDA", package: "swift-cuda"),
-                .product(name: "Testing", package: "swift-testing")
+                .product(name: "Testing", package: "swift-testing"),
             ]
         ),
     ]
