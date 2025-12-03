@@ -13,22 +13,20 @@ let package = Package(
         .library(name: "CUBLAS", type: libraryType, targets: ["CUBLAS"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-testing.git", revision: "6.0.3"),
-        .package(url: "git@gitlab.com:PassiveLogic/compiler/swift-cuda.git", revision: "0.1"),
+        .package(url: "https://github.com/dataparallel-swift/swift-cuda.git", from: "1.0.0"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .systemLibrary(
             name: "CUBLAS",
-            pkgConfig: "cublas-12.2"
+            pkgConfig: "cublas-12.6"
         ),
         .testTarget(
             name: "swift-cublas-tests",
             dependencies: [
                 "CUBLAS",
                 .product(name: "CUDA", package: "swift-cuda"),
-                .product(name: "Testing", package: "swift-testing"),
             ]
         ),
     ]
