@@ -2,5 +2,4 @@
 
 Swift bindings to the NVIDIA cuBLAS library.
 
-https://docs.nvidia.com/cuda/archive/12.2.2/cublas/index.html
-
+https://docs.nvidia.com/cuda/archive/12.6.3/cublas/index.html
